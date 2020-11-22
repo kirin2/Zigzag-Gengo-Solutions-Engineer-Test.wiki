@@ -13,7 +13,7 @@ Noun; a word, phrase, or sequence that reads the same backward as forward, e.g.,
 ## Functions 
 * Sample code below uses PHP syntax
 ### isPalindrome(Args)
-* Given a string it will return boolean true if pass Args is Palindrome
+* Given a string it will return boolean true if pass Args is Palindrome else false
 ```PHP
 /**
 *This function checks if $sPalString is a Palindrome
@@ -34,10 +34,10 @@ public static function isPalindrome($sPalString)
 ```
 
 ### getLongestPal(Args)
-* Given a string it will return the longest palindromic substring
+* Given a string it will return the first hit longest palindromic substring
 ```PHP
 /**
-* This function get the longest palendromic substring
+* This function get the first hit longest palendromic substring
 *@param user input string
 *@return [string] [longest Palindrome]
 */
@@ -72,6 +72,76 @@ public static function getLongestPal($sPalString)
     }//end foreach
 
     return $sLongPal;
+}
+```
+### getMinCutPal(Args)
+* Given a string it will return minimum number of cuts needed to perform on the string such that remaining substring is a palindrome
+```PHP
+ /**
+* This function get the longest palendromic substring
+*@param user input string
+*@return [string] [Minimum cut and list of palindrome substring ]
+*/
+public static function getMinCutPal($sPalString)
+{
+
+    $aStrPal = str_split($sPalString);
+
+    $aPalindrome = array();
+
+    $aTempPalStr = $aStrPal;
+
+    $sTempStrPal  = $sPalString;
+
+    $sOutput = "";
+
+    while ( empty($aTempPalStr) == false) {
+           
+        $iStart = 0 ;
+
+        $bFoundPal = false;
+
+        for($i= 0 ; $i < count($aTempPalStr); $i++ ){
+
+            $iLSub = $i+1 ;
+
+            $sPal = substr($sTempStrPal, $iStart,$iLSub) ;
+
+                //skip checking 1 char
+            if( $iLSub == 1){ continue; }
+
+            if(self::isPalindrome($sPal) == true ){
+
+                $bFoundPal = true;
+                    
+                array_push($aPalindrome, $sPal);
+
+                array_splice($aTempPalStr, $iStart,$iLSub);
+
+                $sTempStrPal = implode("", $aTempPalStr);
+
+                continue;
+
+            }//end if
+
+        }//end for
+
+        if($bFoundPal == false){
+
+            array_push($aPalindrome, $aTempPalStr[0] ) ;
+
+            array_splice($aTempPalStr, $iStart,1);
+
+            $sTempStrPal = implode("", $aTempPalStr);
+        }//end if
+
+    }//end while
+
+
+    $sOutput = count($aPalindrome) - 1 . " // " . implode(" | ",$aPalindrome);
+
+    return $sOutput ;
+
 }
 ```
 
