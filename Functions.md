@@ -11,7 +11,7 @@
 public static function isPalindrome($sPalString)
 {
     $bRes = false;
-
+    //compare $sPalString and with the reverse string version.
     if( $sPalString == strrev($sPalString) ){
 
         $bRes = true;
@@ -31,14 +31,15 @@ public static function isPalindrome($sPalString)
 */
 public static function getLongestPal($sPalString)
 {
-     $aStrPal = str_split($sPalString);
+    //create an array of $sPalString
+    $aStrPal = str_split($sPalString);
 
      $sLongPal = "";
 
      $iLongPalLen = 0;
-
+     //iterate over the each character of the string
      foreach ($aStrPal as $idx => $cFChar) {
-
+        //iterate over the each character of the string
         foreach ($aStrPal as $idx2 => $cLChar) {
            
             $sPal = substr($sPalString, $idx,$idx2+1 ) ;
