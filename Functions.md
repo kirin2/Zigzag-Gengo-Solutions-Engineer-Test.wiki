@@ -65,6 +65,7 @@ public static function getLongestPal($sPalString)
 ```
 ### getMinCutPal(Args)
 * Given a string it will return minimum number of cuts needed to perform on the string such that remaining substring is a palindrome
+* The concept of the code is to splice the original string till you found all the palindromic substring and store it in array and get the size of the array minus 1 to get the minimum number of cuts
 ```PHP
  /**
 * This function get the longest palendromic substring
