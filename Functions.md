@@ -2,6 +2,7 @@
 
 ### isPalindrome(Args)
 * Given a string it will return boolean true if pass Args is Palindrome else false
+* Basically compare the string with its reverse version.
 ```PHP
 /**
 *This function checks if $sPalString is a Palindrome
@@ -23,6 +24,7 @@ public static function isPalindrome($sPalString)
 
 ### getLongestPal(Args)
 * Given a string it will return the first hit longest palindromic substring
+* In here i list all found palindromic substring and compare the length to get the longest string.
 ```PHP
 /**
 * This function get the first hit longest palendromic substring
